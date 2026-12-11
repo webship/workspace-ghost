@@ -1,0 +1,11 @@
+[
+  "--install --add-users` from a sites folder (dev, test, sandboxes, demos),",
+  ".ddev.site (the admin at /ghost).",
+  "\"` runs Ghost-CLI in it,",
+  "` says what the site is; `--run \"",
+  "` sets up webship-js with the Ghost step pack; `--run` runs the suite.",
+  "`bash cmd-ghost-project.sh",
+  "`bash cmd-tools-ghost-cli.sh",
+  "`bash cmd-tools-testing.sh",
+  "in a container like every other project, at https://"
+]
