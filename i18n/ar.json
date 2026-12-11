@@ -1,0 +1,12 @@
+{
+  "--install --add-users` from a sites folder (dev, test, sandboxes, demos),": "--install --add-users` من مجلد مواقع (dev وtest وsandboxes وdemos)،",
+  ".ddev.site (the admin at /ghost).": ".ddev.site (لوحة الإدارة على /ghost).",
+  "\"` runs Ghost-CLI in it,": "\"` يشغّل فيه Ghost-CLI،",
+  "` says what the site is; `--run \"": "` يبيّن ماهية الموقع؛ و`--run \"",
+  "` sets up webship-js with the Ghost step pack; `--run` runs the suite.": "` يُعدّ webship-js مع حزمة خطوات Ghost؛ و`--run` يشغّل مجموعة الاختبارات.",
+  "`bash cmd-ghost-project.sh": "`bash cmd-ghost-project.sh",
+  "`bash cmd-tools-ghost-cli.sh": "`bash cmd-tools-ghost-cli.sh",
+  "`bash cmd-tools-testing.sh": "`bash cmd-tools-testing.sh",
+  "in a container like every other project, at https://": "في حاوية مثل أي مشروع آخر، على https://",
+  "Ghost": "Ghost"
+}
