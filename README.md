@@ -1,5 +1,9 @@
 # @webship.co/workspace-ghost
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-ghost) · [GitHub](https://github.com/webship/workspace-ghost) · [Issues](https://github.com/webship/workspace-ghost/issues) · [Releases](https://github.com/webship/workspace-ghost/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/ghost) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 Ghost for the [Webship Workspace](https://github.com/webship/workspace) dashboard: a builder that
 makes a real, self-hosted Ghost site in a container, a Ghost-CLI tool for the sites it built, the
 default staff accounts, the [Ghost step pack](https://github.com/webship/ghost-steps) wired into
@@ -16,15 +20,17 @@ The plugin is made from the reference platform plugin,
 [`@webship.co/workspace-wordpress`](https://github.com/webship/workspace-wordpress); what differs is
 what Ghost needs, see [What is different from a PHP platform](#what-is-different-from-a-php-platform).
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
-bash core/scripts/plugins.sh --require github:webship/workspace-ghost   # npm install into the dashboard
+bash core/scripts/plugins.sh --require @webship.co/workspace-ghost   # npm install into the dashboard
 bash core/scripts/plugins.sh --activate ghost                            # plugins.ghost in settings.yml
 bash core/scripts/plugins.sh --install ghost                             # commands, functions, args, AI items
 bash core/scripts/plugins.sh --configure ghost                           # nothing to configure: it has no settings file
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require ghost --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The same four steps are buttons on the dashboard's **Settings → Plugins** page. `--install` is
 idempotent. `--uninstall` removes what it placed; an AI item you edited stays.
@@ -99,6 +105,19 @@ the reference and changes only this:
 | Install | `wp core install` | The setup through the Admin API, with the workspace account as the owner |
 | Accounts | WP-CLI | The Admin API: an invitation per account, accepted from the mailbox of the container |
 | Users menu of the row | Reads the project type | Does not apply (no project type): `cmd-tools-ghost-cli.sh --add-users`, or `cmd-tools-add-users.sh <name> ghost` |
+
+## Users and roles
+
+The accounts the plugin makes on a site, the ones a scenario signs in as, each with a real role of Ghost (the build makes them with its own tools).
+
+| User | Role in Ghost | What they can do |
+| --- | --- | --- |
+| `administrator` | Administrator | Site settings, staff and members |
+| `editor` | Editor | Edits and publishes every post, invites authors/contributors |
+| `author` | Author | Writes and publishes own posts |
+| `contributor` | Contributor | Writes own drafts, cannot publish |
+
+Roles as Ghost documents them: https://ghost.org/help/managing-staff-user-profiles/
 
 ## The commands
 
